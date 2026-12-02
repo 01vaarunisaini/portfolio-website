@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Vaaruni Saini | Portfolio</title>
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 82px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111;
+      background: #fff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+  
+
+    .nav {
+      width: 100%;
+      height: 82px;
+      padding: 0 4%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4.5%;
+      background: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .nav a {
+      font-size: 17px;
+      font-weight: 400;
+      transition: color 0.25s ease;
+    }
+
+    .nav a:hover {
+      color: #f34caf;
+    }
+
+   
+
+    .section {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 82px;
+    }
+
+
+    .home {
+      margin-top: 82px;
+      min-height: calc(100vh - 82px);
+      height: calc(100vh - 82px);
+      background-image:
+        linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.16)),
+        url("portfolio website/bg header port.png");
+      background-size: cover;
+      background-position: center 48%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .paper-back {
+      position: absolute;
+      width: min(54vw, 720px);
+      height: 48%;
+      min-height: 270px;
+      background: #f5f2df;
+      transform: rotate(4deg);
+      box-shadow: 0 3px 5px rgba(0,0,0,.35);
+    }
+
+    .paper-front {
+      width: min(54vw, 720px);
+      min-height: 48%;
+      height: 48%;
+      background: #5ba991;
+      position: relative;
+      z-index: 2;
+      transform: rotate(-3.5deg);
+      box-shadow: 0 4px 7px rgba(0,0,0,.28);
+      display: flex;
+      align-items: center;
+      padding: 5% 9%;
+    }
+
+    .paper-front:before {
+      content: "";
+      position: absolute;
+      left: 59%;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: #fff;
+      transform: rotate(-1deg);
+    }
+
+    .paper-title {
+      width: 53%;
+      color: white;
+      font-family: Georgia, serif;
+      font-size: clamp(55px, 7vw, 100px);
+      line-height: .78;
+      font-weight: bold;
+      letter-spacing: -5px;
+    }
+
+    .paper-title span {
+      display: block;
+      margin-left: 18%;
+      margin-top: 12px;
+    }
+
+    .paper-caption {
+      position: absolute;
+      left: 67%;
+      bottom: 18%;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .paper-clip {
+      width: 28px;
+      height: 105px;
+      border: 5px solid #f34caf;
+      border-radius: 18px;
+      position: absolute;
+      z-index: 3;
+      top: -11%;
+      left: 19%;
+      transform: rotate(19deg);
+    }
+
+    .home-note {
+      position: absolute;
+      left: 5%;
+      bottom: 5%;
+      color: white;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 4px #222;
+    }
+
+   
+
+    .about {
+      background: #fff;
+      padding: 125px 7% 65px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pink-circle {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      background: #f34caf;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .pink-circle.one {
+      top: -165px;
+      right: -145px;
+    }
+
+    .pink-circle.two {
+      top: 24%;
+      left: -245px;
+    }
+
+    .about-top {
+      display: grid;
+      grid-template-columns: 36% 1fr 22%;
+      gap: 8%;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .portrait {
+      width: 100%;
+      height: 475px;
+      object-fit: cover;
+      object-position: center;
+      border: 4px solid #168ee5;
+    }
+
+    .about-intro h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(36px, 4vw, 55px);
+      line-height: 1.05;
+      margin-bottom: 30px;
+    }
+
+    .about-intro p {
+      font-size: 17px;
+      line-height: 1.2;
+      max-width: 390px;
+    }
+
+    .based {
+      margin-top: 28px;
+    }
+
+    .based h3,
+    .specialising h3,
+    .about-bottom h3 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .specialising {
+      align-self: center;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .about-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8%;
+      padding: 40px 7% 0 10%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-bottom p {
+      font-size: 17px;
+      line-height: 1.13;
+    }
+
+   
+
+    .work {
+      min-height: auto;
+      padding: 112px 0 10px;
+      background: #fff;
+    }
+
+    .work-heading {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 0 6% 45px;
+    }
+
+    .work-heading h1 {
+      font-family: Georgia, serif;
+      font-size: 35px;
+    }
+
+    .work-heading span {
+      height: 1px;
+      background: #222;
+      flex: 1;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .project {
+      height: 265px;
+      position: relative;
+      overflow: hidden;
+      display: block;
+      background: #eee;
+    }
+
+    .project img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s ease;
+    }
+
+    .project:hover img {
+      transform: scale(1.06);
+    }
+
+    .project-name {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: .5px;
+      background: linear-gradient(transparent, rgba(0,0,0,.65));
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    .project:hover .project-name {
+      opacity: 1;
+    }
+
+
+    .contact {
+      min-height: 100vh;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      padding: 110px 7% 50px;
+    }
+
+    .contact-photo {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 82%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: grayscale(100%);
+      z-index: 0;
+    }
+
+    .contact:after {
+      content: "";
+      position: absolute;
+      inset: 28% 0 0 0;
+      background: rgba(255,255,255,.35);
+      z-index: 1;
+    }
+    .contact .pink-circle {
+     top: 5px;
+     left: -165px;
+     width: 310px;
+     height: 280px;
+     z-index: 3;
+     }
+
+    .contact-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-left: 52%;
+      margin-top: 8%;
+    }
+
+    .contact-content h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .contact-content h3 {
+      font-size: 17px;
+      margin-bottom: 55px;
+    }
+
+    .contact-details {
+      display: flex;
+      gap: 12%;
+      flex-wrap: wrap;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .contact-details strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 19px;
+    }
+
+    
+
+
+  </style>
+</head>
+
+<body>
+
+  
+
+  <nav class="nav">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#work">WORK</a>
+    <a href="#contact">CONTACT</a>
+    <a href="https://www.behance.net/" target="_blank" rel="noopener">BEHANCE ↗</a>
+  </nav>
+
+
+  
+
+  <section class="section home" id="home">
+
+    <div class="paper-back"></div>
+
+    <div class="paper-front">
+
+      <div class="paper-clip"></div>
+
+      <h1 class="paper-title">
+        Port
+        <span>folio</span>
+      </h1>
+
+      <p class="paper-caption">
+        Graphic<br>
+        Designer<br>
+        &amp; Visual<br>
+        Communicator
+      </p>
+
+    </div>
+
+
+
+  </section>
+
+
+  
+
+  <section class="section about" id="about">
+
+    <div class="pink-circle one"></div>
+    <div class="pink-circle two"></div>
+
+    <div class="about-top">
+
+      <img
+        class="portrait"
+        src="portfolio website/vaaruni portfolio pic.png"
+        alt="Portrait of Vaaruni"
+      >
+
+      <div class="about-intro">
+
+        <h1>
+          Hello<br>
+          I'm Vaaruni.
+        </h1>
+
+        <p>
+          A Communication Design student with a passion for visual
+          storytelling, branding and creating meaningful design
+          experiences across print and digital media.
+        </p>
+
+        <div class="based">
+          <h3>Based</h3>
+          <p>Mumbai, India</p>
+        </div>
+
+      </div>
+
+      <div class="specialising">
+
+        <h3>Specialising in</h3>
+
+        <p>
+          Branding<br>
+          Editorial Design<br>
+          Visual Communication<br>
+          Illustration
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="about-bottom">
+
+      <div>
+
+        <h3>Interests</h3>
+
+        <p>
+          Editorial Design<br>
+          Visual Communication<br>
+          Illustration<br>
+          Typography<br>
+          Photography<br>
+          Creative Storytelling<br>
+          Art &amp; Experimentation
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <h3>Education</h3>
+
+        <p>
+          Atlas SkillTech University<br>
+          ISDI School of Design &amp; Innovation<br>
+          B.Des. Communication Design<br>
+          Mumbai, India<br>
+          2025 – Present
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <h3>Skills</h3>
+
+        <p>
+          Adobe Photoshop<br>
+          Adobe Illustrator<br>
+          Adobe InDesign<br>
+          Procreate<br>
+          Figma<br>
+          Canva
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+ 
+
+  <section class="section work" id="work">
+
+    <div class="work-heading">
+
+      <h1>Work</h1>
+
+      <span></span>
+
+    </div>
+
+
+    <div class="work-grid">
+
+      <a class="project" href="https://www.behance.net/" target="_blank">
+
+        <img
+          src="portfolio website/rhode 2.jpg"
+          alt="Rhode lip treatment campaign"
+        >
+
+
+      </a>
+
+
+      <a class="project" href="https://www.behance.net/" target="_blank">
+
+        <img
+          src="portfolio website/rhode 2.png"
+          alt="Rhode matcha serum campaign"
+        >
+
+
+      </a>
+
+
+      <a class="project" href="https://www.behance.net/" target="_blank">
+
+        <img
+          src="portfolio website/rhode 3.png"
+          alt="Rhode matcha ingredient campaign"
+        >
+
+
+
+      </a>
+
+
+      <a class="project" href="https://www.behance.net/" target="_blank">
+
+        <img
+          src="portfolio website/Vaaruni Saini Portfolio 2026.jpg"
+          alt="Jammu branding project"
+        >
+
+
+
+      </a>
+
+
+      <a class="project" href="https://www.behance.net/" target="_blank">
+
+        <img
+          src="portfolio website/storybook.png"
+          alt="Healthy Bunny children's book"
+        >
+
+
+      </a>
+
+
+      <a class="project" href="https://www.behance.net/" target="_blank">
+
+        <img
+          src="portfolio website/poster play 1.png"
+          alt="Book poster design"
+        >
+
+
+
+      </a>
+
+
+      <a class="project" href="https://www.behance.net/" target="_blank">
+
+        <img
+          src="portfolio website/moonsoon.png"
+          alt="Monsoon Wedding poster"
+        >
+
+
+
+      </a>
+
+
+      <a class="project" href="https://www.behance.net/" target="_blank">
+
+        <img
+          src="portfolio website/book map to remember.png"
+          alt="A Map to Remember zine"
+        >
+
+
+
+      </a>
+
+
+      <a class="project" href="https://www.behance.net/" target="_blank">
+
+        <img
+          src="portfolio website/vogue cover.png"
+          alt="Vogue editorial design"
+        >
+
+
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  
+
+  <section class="section contact" id="contact">
+
+    <img
+      class="contact-photo"
+      src="portfolio website/footer prot.png"
+      alt="Beach photography"
+    >
+    <div class="pink-circle"></div>
+
+    <div class="contact-content">
+
+      <h1>LET'S CONNECT.</h1>
+
+      <h3>
+        Good things start with a conversation
+      </h3>
+
+      <div class="contact-details">
+
+        <div>
+
+          <strong>Email</strong>
+
+          <a href="mailto:vaarunisaini@gmail.com">
+            vaarunisaini@gmail.com
+          </a>
+
+        </div>
+
+
+        <div>
+
+          <strong>Behance</strong>
+
+          <a
+            href="https://www.behance.net/"
+            target="_blank"
+            rel="noopener"
+          >
+            vaaruni saini ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
